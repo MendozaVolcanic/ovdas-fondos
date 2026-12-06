@@ -7,11 +7,17 @@ Ejecutar después de cada scan:
     python actualizar_datos.py --solo-csv   # solo exporta, sin git push
 """
 import sys
+import io
 import json
 import argparse
 import subprocess
 from pathlib import Path
 from datetime import datetime
+
+# Forzar UTF-8 en Windows para evitar errores cp1252
+if sys.platform == "win32":
+    sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8", errors="replace")
+    sys.stderr = io.TextIOWrapper(sys.stderr.buffer, encoding="utf-8", errors="replace")
 
 ROOT_SCANNER = Path(__file__).parent.parent / "scanner_fondos"
 sys.path.insert(0, str(ROOT_SCANNER))
